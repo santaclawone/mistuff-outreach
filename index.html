@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>miStuff — UK & Ireland Outreach List</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #f8f6f3;
+    --card: #ffffff;
+    --accent: #2d6a4f;
+    --accent-light: #d8f3dc;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --ie-badge: #169b62;
+    --uk-badge: #012169;
+    --cat-psych: #7c3aed;
+    --cat-slt: #0ea5e9;
+    --cat-ot: #f59e0b;
+    --cat-montessori: #10b981;
+    --cat-early: #ef4444;
+    --cat-podcast: #ec4899;
+    --cat-charity: #6366f1;
+    --cat-research: #14b8a6;
+    --cat-media: #f97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 48px 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(45,106,79,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  header .container { position: relative; z-index: 1; }
+  header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 8px; }
+  header h1 span { color: var(--accent-light); }
+  header p { font-size: 1.05rem; color: #a5b4fc; max-width: 600px; }
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .header-stats .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #c7d2fe;
+  }
+  .header-stats .stat strong {
+    font-size: 1.2rem;
+    color: white;
+  }
+
+  /* ── Controls ── */
+  .controls {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    margin-top: -24px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+  }
+  .search-box .icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .filter-btn.loc-ie { border-color: var(--ie-badge); color: var(--ie-badge); }
+  .filter-btn.loc-ie.active { background: var(--ie-badge); color: white; }
+  .filter-btn.loc-uk { border-color: var(--uk-badge); color: var(--uk-badge); }
+  .filter-btn.loc-uk.active { background: var(--uk-badge); color: white; }
+
+  .result-count {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+    padding: 24px 0 60px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .card-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card-head h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .card-head .badges {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .badge-ie { background: #d1fae5; color: #065f46; }
+  .badge-uk { background: #dbeafe; color: #1e40af; }
+  .badge-cross { background: #fef3c7; color: #92400e; }
+  .badge-cat {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 8px;
+    margin: 0 1px;
+  }
+
+  .card-body {
+    padding: 14px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-role {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .card-why {
+    font-size: 0.85rem;
+    color: var(--text);
+    background: #f0fdf4;
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .card-contact {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .card-contact strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .card-pitch {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text);
+    padding: 12px 14px;
+    background: #f9fafb;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    flex: 1;
+    white-space: pre-wrap;
+    position: relative;
+  }
+  .card-pitch.expanded {
+    max-height: none;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 18px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-copy {
+    background: var(--accent);
+    color: white;
+    flex: 1;
+    justify-content: center;
+  }
+  .btn-copy:hover { background: #1b5e3f; }
+  .btn-copy.copied { background: #059669; }
+  .btn-expand {
+    background: var(--card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .btn-expand:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-open {
+    background: var(--card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-decoration: none;
+  }
+  .btn-open:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1a1a2e;
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── Print / Mobile ── */
+  @media (max-width: 640px) {
+    header h1 { font-size: 1.6rem; }
+    .grid { grid-template-columns: 1fr; }
+    .controls { flex-direction: column; }
+    .result-count { margin-left: 0; }
+    .card-pitch { max-height: 160px; }
+  }
+
+  /* ── Tiers ── */
+  .tier-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+  }
+  .tier-1 { background: #fef3c7; color: #92400e; }
+  .tier-2 { background: #e0f2fe; color: #075985; }
+  .tier-3 { background: #f3e8ff; color: #6b21a8; }
+
+  .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .no-results h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>miStuff <span>Outreach</span></h1>
+    <p>UK & Ireland early years contacts — with ready-to-send pitches</p>
+    <div class="header-stats">
+      <div class="stat"><strong id="totalCount">0</strong> total contacts</div>
+      <div class="stat"><strong id="ieCount">0</strong> 🇮🇪 Ireland</div>
+      <div class="stat"><strong id="ukCount">0</strong> 🇬🇧 UK</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div class="search-box">
+      <span class="icon">🔍</span>
+      <input type="text" id="search" placeholder="Search by name, role, keyword..." oninput="render()">
+    </div>
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">All</button>
+      <button class="filter-btn loc-ie" data-filter="ie" onclick="setFilter('ie')">🇮🇪 Ireland</button>
+      <button class="filter-btn loc-uk" data-filter="uk" onclick="setFilter('uk')">🇬🇧 UK</button>
+    </div>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="toast" id="toast">✅ Copied to clipboard!</div>
+
+<script>
+const data = [];
+let currentFilter = 'all';
+
+// ── Helper ──
+function catBadge(cat) {
+  const colors = {
+    'Psychologist': '#7c3aed', 'SLT': '#0ea5e9', 'OT': '#f59e0b',
+    'Montessori': '#10b981', 'Early Years': '#ef4444', 'Podcast Host': '#ec4899',
+    'Charity': '#6366f1', 'Researcher': '#14b8a6', 'Media': '#f97316',
+  };
+  const c = colors[cat] || '#6b7280';
+  return `<span class="badge-cat" style="background:${c}22;color:${c}">${cat}</span>`;
+}
+
+function locBadge(loc) {
+  if (loc === 'ie') return '<span class="badge badge-ie">🇮🇪 IRELAND</span>';
+  if (loc === 'uk') return '<span class="badge badge-uk">🇬🇧 UK</span>';
+  return '<span class="badge badge-cross">🌍 CROSS</span>';
+}
+
+function escapeHtml(text) {
+  const d = document.createElement('div');
+  d.textContent = text;
+  return d.innerHTML;
+}
+
+// ── Copy ──
+let copyTimer = null;
+function copyPitch(id) {
+  const entry = data.find(d => d.id === id);
+  if (!entry) return;
+  navigator.clipboard.writeText(entry.pitch).then(() => {
+    const btn = document.querySelector(`[data-copy="${id}"]`);
+    if (btn) {
+      btn.textContent = '✅ Copied!';
+      btn.classList.add('copied');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        btn.textContent = '📋 Copy Pitch';
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = entry.pitch;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+
+// ── Expand ──
+function toggleExpand(id) {
+  const el = document.querySelector(`[data-pitch="${id}"]`);
+  const btn = document.querySelector(`[data-expand="${id}"]`);
+  if (!el || !btn) return;
+  el.classList.toggle('expanded');
+  btn.textContent = el.classList.contains('expanded') ? '▲ Less' : '▼ More';
+}
+
+// ── Render ──
+function render() {
+  const query = document.getElementById('search').value.toLowerCase().trim();
+  
+  let filtered = data;
+  if (currentFilter !== 'all') {
+    filtered = filtered.filter(d => d.loc === currentFilter);
+  }
+  if (query) {
+    filtered = filtered.filter(d =>
+      d.name.toLowerCase().includes(query) ||
+      d.role.toLowerCase().includes(query) ||
+      d.why.toLowerCase().includes(query) ||
+      d.pitch.toLowerCase().includes(query) ||
+      d.contact.toLowerCase().includes(query) ||
+      d.category.toLowerCase().includes(query)
+    );
+  }
+
+  document.getElementById('resultCount').textContent = `Showing ${filtered.length} of ${data.length}`;
+
+  const grid = document.getElementById('grid');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="no-results"><h3>No matching contacts</h3><p>Try a different search or filter.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(d => `
+    <div class="card">
+      <div class="card-head">
+        <h3>${escapeHtml(d.name)}</h3>
+        <div class="badges">${locBadge(d.loc)}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-role">${catBadge(d.category)} ${escapeHtml(d.role)}</div>
+        <div class="card-why">💡 ${escapeHtml(d.why)}</div>
+        <div class="card-contact"><strong>Contact:</strong> ${escapeHtml(d.contact)}</div>
+        <div class="card-pitch" data-pitch="${d.id}">${escapeHtml(d.pitch)}</div>
+        <div class="card-actions">
+          <button class="btn btn-copy" data-copy="${d.id}" onclick="copyPitch(${d.id})">📋 Copy Pitch</button>
+          <button class="btn btn-expand" data-expand="${d.id}" onclick="toggleExpand(${d.id})">▼ More</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-filter="${f}"]`).classList.add('active');
+  render();
+}
+
+// ── Data ──
+data.push(
+  { id: 1,  name: "Dr. Malie Coyne",             role: "Clinical Psychologist, University of Galway; author 'Love In, Love Out'", why: "Ireland's leading voice in compassionate parenting. Real-photo app aligns with parent-child connection through everyday moments.", contact: "Instagram @drmaliecoyne / Twitter @MalieCoyne / website", loc: "ie", category: "Psychologist", pitch: `Hi Dr. Coyne — Love In, Love Out has been such a helpful resource. Your compassionate, evidence-based approach to early parenting really cuts through.
+
+I built an app, miStuff, that I think aligns directly with your message. It lets parents take photos of everyday objects around their home and uses those real photos — not cartoons — for vocabulary and music learning games with their young children.
+
+The core idea is that a child learning "cup" from an actual photo of their own cup creates a stronger, more meaningful connection than a cartoon illustration. It's rooted in the developmental research and designed for parent-child connection, not passive screen time.
+
+As an Irish developer building for Irish families, I'd genuinely value your perspective. www.mistuffapp.com` },
+
+  { id: 2,  name: "Aisling Keenan",               role: "Host, everymum the podcast (Ireland's largest parenting community)", why: "Huge reach with Irish parents. Books guests on early years, feeding, development. miStuff would be a natural podcast feature.", contact: "Instagram / everymum.ie / podcast guest bookings", loc: "ie", category: "Podcast Host", pitch: `Hi Aisling — everymum the podcast is such an important resource for Irish parents. The range of guests you book is brilliant.
+
+I'm a developer who's built an early learning app for Irish families called miStuff. The premise: parents take photos of objects around their home and the app turns those real photos into vocabulary and music games. No cartoons, no generic clip art — just the child's actual environment.
+
+The research is solid (real images beat cartoons for toddler word learning), and the Irish angle feels fresh — it's built here and designed for the way Irish families actually live.
+
+I think your audience would find it genuinely interesting. If you're open to having me on the podcast or just chatting, I'd love to share more. www.mistuffapp.com` },
+
+  { id: 3,  name: "Dr. Niamh Lynch",              role: "Consultant Paediatrician (Cork), author 'Should I Be Worried?'", why: "Evidence-based parenting figure in Ireland. Champions trust over Google-scares. Research-driven real-photo approach fits her ethos.", contact: "Instagram @drniamhlynch / Substack / Harper Collins Ireland", loc: "ie", category: "Psychologist", pitch: `Dr. Lynch — Should I Be Worried? is such a needed book for Irish parents. The evidence-based, calm approach to paediatric worries is invaluable.
+
+I'm reaching out because I built an app, miStuff, that I think aligns with the quality, research-backed tools you'd recommend to parents. It uses real photos from a child's home — their actual cup, spoon, banana — for vocabulary and music learning games.
+
+The evidence: children generalise vocabulary better from real images than cartoons. No ads, no commercial characters, just the child's own environment as a learning space.
+
+I'd love your paediatrician's perspective on it. www.mistuffapp.com` },
+
+  { id: 4,  name: "Jen Hogan",                    role: "Journalist & Host, 'Conversations with Parents' podcast (Irish Times)", why: "Irish Times journalist covering family life. Podcast reaches educated, engaged parent audience.", contact: "Irish Times / email / Twitter", loc: "ie", category: "Media", pitch: `Hi Jen — love your coverage of family life in the Irish Times and the Conversations with Parents podcast. Always thoughtful and grounded.
+
+I'm a developer who's built an early learning app called miStuff that I think your audience would find interesting. It lets parents photograph objects in their home and the app uses those real photos — not cartoons — for vocabulary and music games with young children.
+
+The research angle: real images create stronger word associations than illustrations for toddlers. It's minimal, no ads, and respects a child's actual environment.
+
+Might be a good podcast topic or piece for the Times. Would love to chat. www.mistuffapp.com` },
+
+  { id: 5,  name: "Kathryn Thomas",               role: "TV Presenter & Host, 'Are We There Yet?' podcast (Ireland)", why: "Major mainstream Irish figure. Podcast covers parenting, health, development. Huge general audience reach.", contact: "Podcast guest bookings / Instagram / agency", loc: "ie", category: "Media", pitch: `Hi Kathryn — big fan of "Are We There Yet?" and your work generally. The conversations you have on parenting are exactly what Irish families need.
+
+I've built an app that I think would make for a great episode. It's called miStuff — an early learning app that uses REAL photos from a child's home (their actual cup, their actual dog, their actual high chair) to teach vocabulary and music.
+
+What makes it different: no cartoons. The research shows kids learn words better from real images, and using their own home makes it personal. It's Irish-made, minimal, and parent-child focused.
+
+I'd love to come on the show and talk about it. www.mistuffapp.com` },
+
+  { id: 6,  name: "Teresa Heeney",                role: "CEO, Early Childhood Ireland (Tallaght, Dublin)", why: "Leads advocacy for 3,800+ early years settings in Ireland. Real-photo approach supports quality early learning goals.", contact: "LinkedIn / theeney@earlychildhoodireland.ie", loc: "ie", category: "Early Years", pitch: `Hi Teresa — Early Childhood Ireland's work supporting 3,800+ early years settings across Ireland is so important for the sector.
+
+I'm an Irish developer who's built an early learning app, miStuff, that I believe aligns with quality early childhood practice. It lets parents take photos of objects in their home and uses those real photos — not cartoons — for vocabulary and music learning games with young children.
+
+It's research-backed, ad-free, and designed for parent-child co-engagement. I'd love to explore whether this could be relevant to your network of early years settings and the families they serve. Happy to do a walkthrough. www.mistuffapp.com` },
+
+  { id: 7,  name: "Dr. Sinéad Smyth",             role: "Professor & Head of School of Psychology, Dublin City University", why: "Autism, ADHD, child development researcher. School readiness and language interventions align with miStuff's evidence base.", contact: "sinead.smyth@dcu.ie / X @smyth_sinead / LinkedIn", loc: "ie", category: "Researcher", pitch: `Dr. Smyth — I came across your research on child development and school readiness at DCU. Important work.
+
+I'm reaching out as an Irish developer who's built an early learning app, miStuff, with an evidence-based approach. Parents photograph objects in their home and the app uses those real photos for vocabulary and music games with their child. The principle — real images > cartoons for word learning — is well supported in the developmental literature.
+
+I'd love to get a researcher's perspective on the design. If you see potential for collaboration or even just have thoughts on the evidence base, I'd be grateful. www.mistuffapp.com` },
+
+  { id: 8,  name: "Aimee Breslin",                role: "Director of Operations, Ivy Lane Montessori (Ireland)", why: "Montessori leader. Real-photo approach = authentic Montessori alignment (real objects over abstraction).", contact: "LinkedIn / Ivy Lane Montessori website", loc: "ie", category: "Montessori", pitch: `Hi Aimee — Ivy Lane Montessori is such a strong voice for authentic Montessori in Ireland.
+
+I built an app, miStuff, that I think fits the Montessori approach beautifully. It lets parents take real photos of objects in their home and uses those images — not cartoons — for vocabulary and music games. Real objects, real context, real learning.
+
+The Montessori alignment is obvious: concrete over abstract, real over symbolic. I'd love to know if you see the same connection and if this could be useful for Montessori families in Ireland. www.mistuffapp.com` },
+
+  { id: 9,  name: "Aoife Costello (OT-ABC)",      role: "Paediatric OT, Founder OT-ABC (Ireland); @occupationaltherapyabc", why: "Creates sensory & motor content for parents of young children. Real-photo vocab building = perfect complement to OT toolkit.", contact: "Instagram @occupationaltherapyabc / info@occupationaltherapyabc / website", loc: "ie", category: "OT", pitch: `Hi Aoife — your OT-ABC content is brilliant. So practical for Irish parents navigating sensory and motor development.
+
+I built an app, miStuff, that I think could be a useful tool for the families you work with. Parents take photos of objects at home and the app uses those real photos for vocabulary and music games. The personalisation — real photos of THEIR home, not generic images — grounds the learning in the child's actual sensory environment.
+
+For kids who benefit from predictability and real-world relevance, miStuff could slot right into an OT home programme. Would love your professional take on it. www.mistuffapp.com` },
+
+  { id: 10, name: "Catherine Lynch",              role: "Parenting commentator, regular on Ireland AM (Virgin Media TV)", why: "TV regular discussing parenting, child development. Broad mainstream reach across Irish parent audience.", contact: "Instagram / Ireland AM / Virgin Media", loc: "ie", category: "Media", pitch: `Hi Catherine — your segments on Ireland AM are always spot-on. Great to see Irish parenting voices getting a national platform.
+
+I built an app, miStuff, that I think would make a great segment for the show. It lets Irish parents take photos of objects around their home and uses those real photos for vocabulary and music games with their young kids. The twist: no cartoons, just real images from the child's own world.
+
+It's Irish-made, research-backed, and the kind of positive screen time story that resonates with parents. I'd love to discuss a segment. www.mistuffapp.com` },
+
+  { id: 11, name: "Kevin Prior",                  role: "Senior Paediatric OT & Co-Founder, Everyday OT Ireland", why: "Neurodivergent-affirming OT. Uses play-based, real-world approaches. miStuff's real-photo learning fits his methodology.", contact: "Instagram / everydayotireland.com / LinkedIn", loc: "ie", category: "OT", pitch: `Hi Kevin — love the Everyday OT approach. Neurodivergent-affirming, play-based, practical — exactly what families need.
+
+I built an app, miStuff, that I think aligns with your methodology. Parents take photos of real objects at home and the app turns those photos into vocabulary and music games. The images are from the child's actual world — predictable, personal, low-distraction.
+
+For kids who benefit from concrete over abstract, this could be a useful tool. Would love your OT perspective. www.mistuffapp.com` },
+
+  { id: 12, name: "Amy Collins",                  role: "Irish SLT (Speech & Language Therapist) — @amycslt", why: "Affirming Irish SLT supporting autistic kids & teens. Uses real-photo AAC and visual supports.", contact: "Instagram @amycslt", loc: "ie", category: "SLT", pitch: `Hi Amy — your affirming, neurodivergent-friendly SLT content is so important. The focus on real-world supports over abstract ones is exactly right.
+
+I built an app, miStuff, that I think fits your toolkit. It uses real photos from a child's home for vocabulary games — no cartoons, no stock images, just their actual environment. For autistic kids who benefit from predictable, personally relevant visual input, this could be really useful.
+
+Would love your SLT perspective. www.mistuffapp.com` },
+
+  { id: 13, name: "Alanna O'Connor",              role: "SLT, Kerry — @alannaoconnorslt", why: "Irish paediatric SLT using child-centred therapy. Real photo flashcards for vocabulary = standard SLT tool.", contact: "Instagram @alannaoconnorslt", loc: "ie", category: "SLT", pitch: `Hi Alanna — your child-centred SLT content is a great resource for Irish families.
+
+I built an app, miStuff, that I think would be useful for the families you work with. It uses real photos from a child's home for vocabulary and music learning — real-photo flashcards are already standard SLT practice, and miStuff makes them digital and game-based.
+
+Would love your professional take on it. www.mistuffapp.com` },
+
+  { id: 14, name: "Teresa O'Rourke",              role: "Paediatric OT, Shooting Stars OT (North Dublin) — @shootingstars.ot", why: "Infant & toddler feeding, early development specialist. Real-photo app supports language and recognition.", contact: "Instagram @shootingstars.ot / website", loc: "ie", category: "OT", pitch: `Hi Teresa — your OT work with infants and toddlers is so valuable. The early development focus is exactly where it matters most.
+
+I built an app, miStuff, that I think could complement your OT toolkit. Parents take photos of objects at home and the app uses those real photos for vocabulary and music games. The home-based, personalised approach fits naturally with the kind of parent coaching you do.
+
+Would love your OT perspective. www.mistuffapp.com` },
+
+  { id: 15, name: "Dr. Sinéad McNally",           role: "Assistant Professor, School of Psychology, Trinity College Dublin; CDI", why: "Early language development researcher involved with CDI intervention programme in Tallaght.", contact: "TCD / CDI website", loc: "ie", category: "Researcher", pitch: `Dr. McNally — I came across your work on early language development and the CDI intervention programme in Tallaght. Important research with real community impact.
+
+I'm an Irish developer who's built an app, miStuff, that operationalises the principle your work supports: contextual, real-world input drives early vocabulary acquisition. Parents take photos of objects in their home and the app uses those real images for vocabulary and music games.
+
+I'd love to get a researcher's perspective on how well it maps to current evidence. www.mistuffapp.com` },
+
+  { id: 16, name: "Mary-Pat O'Malley",            role: "Senior Lecturer in SLT, University of Galway", why: "Researcher in child speech & language development, multilingual assessment. Academic credibility.", contact: "LinkedIn / University of Galway / researchgate", loc: "ie", category: "SLT", pitch: `Dr. O'Malley — I came across your research on child speech and language development at University of Galway. Important work.
+
+I'm an Irish developer who's built an early learning app, miStuff, that uses real photos from a child's home for vocabulary and music learning. The evidence base — real images > cartoons for word acquisition — aligns with the principles in your field.
+
+I'd love to get an academic SLT perspective on the design. www.mistuffapp.com` },
+
+  { id: 17, name: "Colette Saunders",             role: "Early Years Development Education Officer, Trócaire", why: "Early years curriculum and global citizenship. Knows the power of real-world context for toddler learning.", contact: "LinkedIn / Trócaire", loc: "ie", category: "Early Years", pitch: `Hi Colette — I came across your work on early years development education with Trócaire. The real-world context approach to early learning is so important.
+
+I'm a developer who's built an app, miStuff, that shares that philosophy. It uses real photos from a child's home — their actual environment — for vocabulary and music learning. Grounded in the child's world, not abstract illustrations.
+
+I'd love to hear your thoughts from an early years education perspective. www.mistuffapp.com` },
+
+  { id: 18, name: "Dr. Niamh O'Reilly",           role: "Adult & Community Education Advocate, Dublin (formerly AONTAS CEO)", why: "Early years & lifelong learning advocate. Understands how home-context learning builds foundations.", contact: "LinkedIn", loc: "ie", category: "Early Years", pitch: `Hi Dr. O'Reilly — your work in adult and community education has built such important foundations for lifelong learning in Ireland.
+
+I'm an Irish developer who's built an early learning app, miStuff, that takes the same principle — learning is strongest when rooted in the learner's real world — and applies it to toddlers. Parents photograph objects in their home and the app uses those real images for vocabulary and music games.
+
+I'd love to share it with you and get your perspective. www.mistuffapp.com` },
+
+  { id: 19, name: "Sensational Kids",             role: "Charity (Kildare/Ireland) — OT, SLT & Psychology services", why: "Social enterprise providing early intervention. miStuff as a parent-facing tool aligns with their mission.", contact: "info@sensationalkids.ie / website", loc: "ie", category: "Charity", pitch: `Hi team — I'm an Irish developer who's built an early learning app that I think could support the families you work with.
+
+miStuff lets parents take photos of objects in their home and uses those real photos for vocabulary and music games. For children receiving early intervention services, having a personalised tool that uses their own environment could reinforce the work your therapists are doing.
+
+I'd love to share it with your clinical team for an honest professional review and explore any potential partnership. www.mistuffapp.com` },
+
+  { id: 20, name: "ISTI (Independent SLTs of Ireland)", role: "Professional network of independent SLTs (isti.ie)", why: "SLTs use real-world photo resources daily. miStuff = homework tool for parents to use between sessions.", contact: "isti.ie / contact form", loc: "ie", category: "SLT", pitch: `To the ISTI team — I'm a developer who's built an app, miStuff, that I believe would be a useful resource for Irish SLTs and the families they work with.
+
+miStuff lets parents take photos of objects in their home and uses those real photos for vocabulary and music games. Real-photo flashcards are already an SLP/ST gold standard — miStuff makes them digital, personalised, and game-based.
+
+I'd love to share it with your members for professional feedback. www.mistuffapp.com` },
+
+  { id: 21, name: "Barnardos Ireland",            role: "Ireland's leading children's charity", why: "Early intervention programmes. Free, low-friction parent tool could reinforce language development work.", contact: "Instagram @barnardos_irl / website", loc: "ie", category: "Charity", pitch: `To the Barnardos Ireland team — I'm a developer who's built an early learning app that I think could support the families in your programmes.
+
+miStuff lets parents take photos of objects at home and uses those real photos for vocabulary and music games. For families in early intervention, having a free, low-friction tool that uses the child's own environment could reinforce language development between sessions.
+
+I'd love to share it with your team and explore how it might fit. www.mistuffapp.com` },
+
+  { id: 22, name: "St. Michael's House (Dublin)", role: "Early intervention service for children with disabilities", why: "Provides SLT, OT, psychology, early intervention across Dublin. Families would benefit from miStuff.", contact: "smh.ie / 01 contact", loc: "ie", category: "Charity", pitch: `To the St. Michael's House team — I'm an Irish developer who's built an early learning app, miStuff, that could be a helpful resource for the families in your early intervention programmes.
+
+miStuff lets parents take photos of objects at home and uses those real images for vocabulary and music games. For children with disabilities who benefit from personalised, predictable visual resources from their own environment, this could complement the work your therapists do.
+
+I'd love to share it with your clinical team for feedback. www.mistuffapp.com` },
+
+  { id: 23, name: "Down Syndrome Ireland",        role: "National charity supporting people with Down syndrome", why: "Early intervention SLT & language support. Real-photo vocabulary apps = key resource.", contact: "downsyndrome.ie / social media", loc: "ie", category: "Charity", pitch: `Hi team — I'm reaching out as an Irish developer. I've built an early learning app, miStuff, that uses real photos from a child's home (not cartoons) for vocabulary and music learning.
+
+For children with Down syndrome who are working on early language and vocabulary through SLT, having personalised real-photo resources from their own environment could be a valuable home-practice tool. Many SLTs already use real-photo flashcards — miStuff digitises that approach.
+
+I'd love to share it with your team and get feedback from the families you support. www.mistuffapp.com` },
+
+  { id: 24, name: "AsIAm",                        role: "Ireland's national autism charity", why: "Supports autistic children & families. Visual supports & real-photo resources commonly used.", contact: "asiam.ie / Instagram / LinkedIn", loc: "ie", category: "Charity", pitch: `Hi team — I'm an Irish developer who has built an app, miStuff, that could be useful for the autistic children and families you support.
+
+miStuff uses real photos from a child's home — not cartoons — for vocabulary and music learning games. The personalised, predictable, real-world images can be more accessible than abstract illustrations for many autistic children.
+
+I'd love to get feedback from your community and explore whether miStuff could be a useful resource for autistic children and their families in Ireland. www.mistuffapp.com` },
+
+  { id: 25, name: "Early Childhood Ireland",      role: "National org representing 3,800+ early years settings", why: "Ireland's largest early years membership body. Potential partnership/distribution channel.", contact: "theeney@earlychildhoodireland.ie / Instagram", loc: "ie", category: "Early Years", pitch: `Hi team — I'm an Irish developer reaching out. I've built an early learning app, miStuff, that I believe aligns with quality early childhood practice.
+
+miStuff lets parents take photos of objects in their home and uses those real photos — not cartoons — for vocabulary and music learning games with young children. It's research-backed, ad-free, and designed for parent-child co-engagement.
+
+I'd love to explore whether this could be relevant to your network of early years settings and the families they serve. Happy to do a walkthrough. www.mistuffapp.com` },
+
+  { id: 26, name: "Gráinne Smith",                role: "SLT & Early Intervention Specialist, CDI (Tallaght, Dublin)", why: "Community-based early intervention SLT approach. Real-photo tools for community-based therapy.", contact: "CDI (cdi.ie) / LinkedIn", loc: "ie", category: "SLT", pitch: `Gráinne — I came across your three-pronged early intervention SLT work with CDI in Tallaght. The community-based approach is so important.
+
+I built an app, miStuff, that I think could be a useful complement to the parent-facing work you do. It uses real photos from a child's home for vocabulary and music games. For families in early intervention, having a personalised, free, home-based tool could reinforce the language work happening in sessions.
+
+I'd love your professional feedback. www.mistuffapp.com` },
+
+  { id: 27, name: "Sensory Kids (Dublin)",        role: "Paediatric Therapy Clinic (Dublin) — OT assessments & therapy", why: "Sensory processing & early intervention speciality. Parents of young children with sensory needs.", contact: "sensorykids.ie / 01 contact", loc: "ie", category: "OT", pitch: `To the Sensory Kids team — I'm an Irish developer who's built an app, miStuff, that could be a useful resource for the families you support.
+
+miStuff uses real photos from a child's home for vocabulary and music games — no cartoons, no overstimulating graphics. The personalisation means every image is from the child's actual environment, which can be grounding for children with sensory needs.
+
+I'd love to share it with your clinical team. www.mistuffapp.com` },
+
+  { id: 28, name: "Everyday OT Ireland",          role: "Paediatric OT service (Kevin Prior & Áine Curtin); featured on RTÉ", why: "Play-based, neuroaffirmative OT. Cross-referral opportunities.", contact: "everydayotireland.com / Instagram", loc: "ie", category: "OT", pitch: `Hi team — love the Everyday OT Ireland approach. Neurodivergent-affirming, play-based, practical — exactly what families need.
+
+I built an app, miStuff, that I think aligns with your methodology. Parents take photos of real objects at home and the app turns those photos into vocabulary and music games. The images are from the child's actual world — predictable, personal, low-distraction.
+
+I'd love to explore any collaboration. www.mistuffapp.com` },
+  
+  // ── UK ──
+  
+  { id: 29, name: "Prof. Sam Wass",               role: "Professor of Child Psychology, University of East London; neuroscientist", why: "UK's most prominent child development media commentator. Real vs cartoon research fits his cognitive neuroscience approach.", contact: "University of East London / media agent", loc: "uk", category: "Researcher", pitch: `Prof. Wass — your media work on child brain development has brought cognitive neuroscience to millions of parents. The practical insight is invaluable.
+
+I built an app, miStuff, that applies a principle your research supports: real-world, contextual input drives stronger learning than abstract symbols. Parents take photos of objects at home and the app uses those real photos for vocabulary and music games with their child.
+
+I'd love to get your scientific perspective. If the neuroscience checks out, a mention from you would be huge. If it doesn't, I'd value the critique. www.mistuffapp.com` },
+
+  { id: 30, name: "Laura Henry-Allain MBE",       role: "International early education specialist; VP BAECE; creator JoJo & Gran Gran (CBeebies)", why: "MBE for services to education. Real-photo authentic approach = natural fit with her children's media.", contact: "LinkedIn / laurahenryallain.com", loc: "uk", category: "Early Years", pitch: `Laura — your work on JoJo & Gran Gran and your broader early years advocacy is extraordinary. The real-life family relationships you showcase mean so much to children seeing their world reflected.
+
+I built an app, miStuff, that shares that commitment to authentic representation. Parents take photos of objects in their home and the app uses those real images — not cartoons — for vocabulary and music learning. A child sees THEIR cup, THEIR banana, THEIR living room.
+
+The authenticity principle you champion in children's media is exactly what miStuff is built on. I'd be honoured if you'd take a look. www.mistuffapp.com` },
+
+  { id: 31, name: "Dr. Maryhan Baker",            role: "Psychologist, Host 'How Not To Screw Up Your Kids' podcast (Guardian Top 5)", why: "Guardian Top 5 parenting podcast. Books guests on child development & early learning.", contact: "drmaryhan.com / contact@drmaryhan.com / podcast guest bookings", loc: "uk", category: "Podcast Host", pitch: `Dr. Maryhan — your podcast is a staple in our house. The straight-talking, practical advice without the judgment is exactly what parents need.
+
+I've built an early learning app, miStuff, that I think would make for a great episode. It uses real photos from a child's home — not cartoons — for vocabulary and music games. The research is solid, the approach is minimal, and it's designed for parent-child connection, not passive screen time.
+
+I'd love to come on the podcast and talk about what real-photo learning actually means for toddlers and parents. www.mistuffapp.com` },
+
+  { id: 32, name: "Alison Perry",                 role: "Host, 'Not Another Mummy Podcast' (UK's top parenting podcasts)", why: "Journalist and podcaster. Books guests on parenting, development, learning. Huge reach with UK parents.", contact: "Instagram @iamalisonperry / partnerships@blinkcollective.com / podcast", loc: "uk", category: "Podcast Host", pitch: `Hi Alison — Not Another Mummy Podcast is one of the best parenting shows out there. The range of guests and topics is brilliant.
+
+I've built something I think your audience would be genuinely interested in. miStuff is an early learning app that uses real photos from a child's home — not cartoons, not clip art — for vocabulary and music games. The twist: YOUR photos of YOUR home. It's personal, research-backed, and completely different from anything else in the app space.
+
+Would love to come on the podcast and talk about it. www.mistuffapp.com` },
+
+  { id: 33, name: "Rob Beckett & Josh Widdicombe", role: "Hosts, 'Parenting Hell' (Spotify-exclusive, UK)", why: "Massive UK parenting podcast. Comedic but powerful reach to millions of parents.", contact: "hello@lockdownparenting.co.uk / Instagram @parentinghell", loc: "uk", category: "Podcast Host", pitch: `Rob & Josh — Parenting Hell is essential listening. The only podcast that captures the reality of parenting while being genuinely funny.
+
+I've built an app that I think would make for a hilarious AND interesting episode. miStuff lets parents take photos of everyday objects and turns them into vocabulary games for their toddler. The hook: it uses YOUR photos, not cartoons. So your kid learns "cup" from YOUR cup, not a cartoon cup.
+
+The tagline writes itself: "We made an app so your toddler finally recognises something in the house." Would love to come on. www.mistuffapp.com` },
+
+  { id: 34, name: "Dr. Elizabeth Kilbey",         role: "Consultant Clinical Psychologist (Channel 4's Secret Life); author 'Unplugged Parenting'", why: "TV-famous UK child psychologist. Screentime & early learning expert.", contact: "drkilbey.com / Instagram / LinkedIn", loc: "uk", category: "Psychologist", pitch: `Dr. Kilbey — your work on the Secret Life series and Unplugged Parenting has shaped how many of us think about children and screens.
+
+I built an app, miStuff, that I think falls on the right side of the screen time debate. It uses real photos from a child's home — not cartoons, not passive video — for vocabulary and music games. The parent takes the photos, plays alongside, and the content is the child's actual environment.
+
+It's purposeful, co-engaged, and designed to be turned off when the learning moment passes. I'd genuinely value your psychologist's eye on it. www.mistuffapp.com` },
+
+  { id: 35, name: "Dr. Angharad Rudkin",          role: "Clinical Child Psychologist, University of Southampton; author", why: "Evidence-based parenting in UK media. Developmentally-appropriate early learning = her wheelhouse.", contact: "Website / media contacts", loc: "uk", category: "Psychologist", pitch: `Dr. Rudkin — your evidence-based parenting guidance in the UK media has reached so many families.
+
+I built an app, miStuff, that I think matches the developmentally appropriate, research-backed tools you'd want parents to know about. It uses real photos from a child's home for vocabulary and music learning. The principle — real images > cartoons for word acquisition — is well-established.
+
+I'd love your professional opinion. www.mistuffapp.com` },
+
+  { id: 36, name: "Prof. Paul Howard-Jones",      role: "Prof of Neuroscience & Education, University of Bristol; TV personality (Secret Life of 4,5,6 Yr Olds)", why: "Brain science meets education. Real-photo learning neuroscience aligns with his research.", contact: "University of Bristol / research-information.bris.ac.uk", loc: "uk", category: "Researcher", pitch: `Prof. Howard-Jones — your work on neuroscience and education, particularly game-based and screen learning, is directly relevant to what I'm building.
+
+I've created an app, miStuff, that uses real photos from a child's home for vocabulary and music games. The key principle aligns with findings in your field: contextual, personally relevant, real-world input drives stronger learning than generic or symbolic representations.
+
+I'd love your neuroscientific perspective on the design. www.mistuffapp.com` },
+
+  { id: 37, name: "Dr. Suzanne Zeedyk",           role: "Infant Development Researcher (formerly University of Dundee); suzannezeedyk.com", why: "UK's leading voice on baby communication, connection, and the early years movement.", contact: "Website contact / Facebook / Twitter", loc: "uk", category: "Researcher", pitch: `Dr. Zeedyk — your work on infant connection, emotional development, and the "early years movement" has been genuinely influential. The focus on real relationships and real-world context is so important.
+
+I built an app, miStuff, that reflects that philosophy. Parents take photos of objects in their home and the app uses those actual images for vocabulary and music games. It's grounded in the child's real environment — their actual cup, their actual high chair, their actual dog.
+
+I'd be honoured if you took a look. www.mistuffapp.com` },
+
+  { id: 38, name: "Sue Atkins",                   role: "Parenting Expert (UK), Host 'The Sue Atkins Parenting Show'", why: "UK's most established parenting broadcaster. Montessori-informed approach. Regular early years content.", contact: "Website / podcast guest bookings", loc: "uk", category: "Podcast Host", pitch: `Hi Sue — your parenting show has been a fixture for so many UK parents over the years. The breadth of guests and topics is remarkable.
+
+I've built an app, miStuff, that I think your audience would find useful. It uses real photos from a child's home for vocabulary and music learning games — no cartoons, just real images from their actual world. The Montessori alignment (real objects > abstract) is strong.
+
+I'd love to come on the show and share what we're building. www.mistuffapp.com` },
+
+  { id: 39, name: "Sophie Pickles",               role: "Early Years Expert & Infant Development Specialist, UK; @sophiepicklesearlyyears", why: "Baby & toddler play specialist. Daily play ideas for parents. miStuff = natural digital play tool.", contact: "sophiepickles.com / Instagram @sophiepicklesearlyyears / YouTube", loc: "uk", category: "Early Years", pitch: `Hi Sophie — your early years play content is brilliant. So practical and grounded.
+
+I built an app, miStuff, that I think fits naturally with what you share. Parents take photos of objects at home and the app uses those real photos for vocabulary and music games. It's like turning everyday play into a personalised learning moment.
+
+Would love to know what you think from an early years specialist's perspective. www.mistuffapp.com` },
+
+  { id: 40, name: "Speech and Language UK",       role: "National charity (speechandlanguage.org.uk)", why: "UK's leading SLT charity. Early language campaigns. Partnership potential.", contact: "speechandlanguage.org.uk / Instagram @speechandlanguk", loc: "uk", category: "SLT", pitch: `To the Speech and Language UK team — I'm a developer who's built an app, miStuff, that I believe supports early language development in a way that aligns with your mission.
+
+miStuff uses real photos from a child's home for vocabulary and music games — no cartoons, no ads. The personalised, real-world approach is designed to support the kind of contextual language learning that builds strong foundations.
+
+I'd love to explore whether this could be relevant to the families you support or the resources you recommend. www.mistuffapp.com` },
+
+  { id: 41, name: "Emma (@sw_speechtherapy)",     role: "SLT — Instagram (65.4K followers), UK", why: "Large UK SLT following. Shares early language strategies. Real photos = standard SLT resource.", contact: "Instagram @sw_speechtherapy", loc: "uk", category: "SLT", pitch: `Hi Emma — your SLT content is so clear and practical. Love how you break down early language strategies for parents.
+
+I built an app, miStuff, that I think your audience would genuinely appreciate. It uses real photos from a child's home — not cartoons — for vocabulary and music games. Real-photo flashcards are standard SLP practice, and this digitises that approach in a game-based format.
+
+Would love your professional take. www.mistuffapp.com` },
+
+  { id: 42, name: "Chelsea (@playtalklove)",      role: "SLT — Instagram, UK", why: "Early years communication and play content. Real-world SLT approaches.", contact: "Instagram @playtalklove", loc: "uk", category: "SLT", pitch: `Hi Chelsea — your play-based early communication content is exactly what parents need. Love the practical approach.
+
+I built an app, miStuff, that aligns beautifully with what you do. Parents take photos of objects at home and the app turns those real photos into vocabulary games. It turns everyday objects into learning opportunities — very playtalklove energy.
+
+Would love your thoughts. www.mistuffapp.com` },
+
+  { id: 43, name: "ASLTIP",                       role: "Association of SLTs in Independent Practice (1,500+ members)", why: "SLTs who buy resources. miStuff as a home-practice tool for parents.", contact: "asltip.com", loc: "uk", category: "SLT", pitch: `To the ASLTIP team — I'm a developer who's built an app, miStuff, that could be a useful home-practice resource for independent SLTs and the families they work with.
+
+miStuff uses real photos from a child's home for vocabulary and music games — real-photo flashcards are already an SLT standard, and this makes them digital, personalised, and game-based.
+
+I'd love to share it with your members for professional feedback. www.mistuffapp.com` },
+
+  { id: 44, name: "Christina Rochelle",           role: "Host, 'Little Sprigs Podcast' (UK early years communication)", why: "Podcast focused on early years communication, SLT, child development. Directly relevant audience.", contact: "Podcast / Instagram", loc: "uk", category: "Podcast Host", pitch: `Hi Christina — love the Little Sprigs podcast focus on early years communication and SLT. Such a valuable resource.
+
+I've built an app, miStuff, that your audience would find really interesting. It uses real photos from a child's home — not cartoons — for vocabulary and music learning games. The SLT alignment is strong (real-photo flashcards are standard practice), and the personalisation makes it different from anything else out there.
+
+Would love to come on the podcast. www.mistuffapp.com` },
+
+  { id: 45, name: "Anna Mathur",                  role: "Psychotherapist & Author (UK); 'How to Stop Snapping at the People You Love'", why: "Rising UK voice on parent mental health, gentle parenting. Audience = parents of young children.", contact: "Instagram @annamathur / podcast guest bookings", loc: "uk", category: "Psychologist", pitch: `Hi Anna — your work on parental mental health and gentle parenting is such an important voice in UK parenting. How to Stop Snapping was brilliant.
+
+I built an app, miStuff, that I think your audience would appreciate. It uses real photos from a child's home for vocabulary and music games — no ads, no characters, no passive consumption. Just a quiet, personal tool for parent-child learning time.
+
+Would love to share it with you. www.mistuffapp.com` },
+
+  { id: 46, name: "Ellie Gibson & Helen Thorn",   role: "Hosts, 'Scummy Mummies' (UK comedy parenting podcast)", why: "Long-running UK parenting podcast. Books expert guests alongside humour.", contact: "Instagram / podcast guest bookings", loc: "uk", category: "Podcast Host", pitch: `Ellie & Helen — Scummy Mummies is essential listening. The mix of comedy and real parenting is perfect.
+
+I've built an app that would make for a fun episode. miStuff lets parents take photos of objects around the house and turns them into vocabulary games for their toddler. The twist: YOUR photos of YOUR home. Your kid learns "spoon" from YOUR spoon.
+
+It's the kind of app that sounds silly until you see a toddler light up recognising their own cup on screen. Would love to come on. www.mistuffapp.com` },
+
+  { id: 47, name: "BAECE / Early Education",      role: "British Association for Early Childhood Education; leading UK subject association", why: "Curriculum framework advocates. miStuff's real-world learning fits EYFS (UK early years curriculum).", contact: "early-education.org.uk", loc: "uk", category: "Early Years", pitch: `To the Early Education team — I'm a developer who's built an early learning app, miStuff, that I believe supports EYFS outcomes through real-world, contextual learning.
+
+miStuff uses real parent-taken photos from a child's home for vocabulary and music games. It's designed for parent-child co-engagement and built on the principle that real images create stronger word associations than illustrations.
+
+I'd love to explore whether this aligns with your resources and recommendations. www.mistuffapp.com` },
+
+  { id: 48, name: "UCL Centre for Educational Neuroscience", role: "Research centre (UCL, Birkbeck, Cambridge, Oxford collaboration)", why: "Leading UK research body on how children learn. Directly relevant to miStuff's evidence base.", contact: "cls.ucl.ac.uk / research contacts", loc: "uk", category: "Researcher", pitch: `To the UCL Centre for Educational Neuroscience team — I'm a developer who's built an early learning app, miStuff, grounded in the principle that real-world, contextual input drives stronger early learning than abstract symbols.
+
+miStuff uses real parent-taken photos from a child's home for vocabulary and music games. I'd love any thoughts from a research perspective on how well this maps to current understanding of early language acquisition and the role of personalisation in learning. www.mistuffapp.com` },
+
+  { id: 49, name: "Centre for Young Lives",       role: "UK charity (centreforyounglives.org.uk); children 0-5 focus", why: "Research & advocacy for children 0-5. Evidence-backed early years initiatives.", contact: "Website / centreforyounglives.org.uk", loc: "uk", category: "Charity", pitch: `To the Centre for Young Lives team — I'm a developer who's built an early learning app, miStuff, that I believe aligns with your evidence-backed approach to early years development.
+
+miStuff uses real photos from a child's home for vocabulary and music games — built on the established finding that real images support stronger word learning than illustrations.
+
+I'd love to share it with your team for consideration. www.mistuffapp.com` },
+
+  { id: 50, name: "Nursery World (UK)",           role: "Leading early years trade publication", why: "Magazine read by 10,000+ early years practitioners. Review/press opportunity.", contact: "nurseryworld.co.uk / editorial contacts", loc: "uk", category: "Media", pitch: `To the Nursery World editorial team — I'm a developer who's built an app, miStuff, that I think would be of interest to your practitioner readers.
+
+miStuff uses real photos from a child's home for vocabulary and music games. The research-backed principle of real-imagery learning is relevant to early years practice, and the app offers a way for settings to recommend quality home learning tools to families.
+
+I'd be happy to write a piece or do an interview about the evidence and design. www.mistuffapp.com` }
+);
+
+// ── Init ──
+document.getElementById('totalCount').textContent = data.length;
+document.getElementById('ieCount').textContent = data.filter(d => d.loc === 'ie').length;
+document.getElementById('ukCount').textContent = data.filter(d => d.loc === 'uk').length;
+render();
+</script>
+</body>
+</html>
